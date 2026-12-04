@@ -1,0 +1,114 @@
+! =====================================================================
+! NEB template: Li diffusion between two equivalent hollow sites
+! Supercell: 2 x 2 phosphorene, 16 P + 1 Li
+!
+! IMPORTANT:
+! 1) Relax the initial and final structures separately with pw.x.
+! 2) Replace the two 17-line coordinate blocks below by the FINAL
+!    coordinates from those relaxations, preserving the same atom order.
+! 3) Keep the same cell, pseudopotentials, cutoffs and k-point grid.
+! =====================================================================
+
+BEGIN
+BEGIN_PATH_INPUT
+&PATH
+  string_method  = 'neb',
+  restart_mode   = 'from_scratch',
+  nstep_path     = 150,
+  num_of_images  = 7,
+  opt_scheme     = 'broyden',
+  CI_scheme      = 'auto',
+  path_thr       = 0.05,
+  ds             = 1.0,
+  k_max          = 0.30,
+  k_min          = 0.20
+/
+END_PATH_INPUT
+
+BEGIN_ENGINE_INPUT
+&CONTROL
+  calculation      = 'scf',
+  restart_mode     = 'from_scratch',
+  prefix           = 'Li_P16_neb',
+  pseudo_dir       = './',
+  outdir           = './work_neb/',
+  tprnfor          = .true.
+/
+
+&SYSTEM
+  ibrav            = 0,
+  nat              = 17,
+  ntyp             = 2,
+  ecutwfc          = 80,
+  ecutrho          = 400,
+  occupations      = 'smearing',
+  smearing         = 'mv',
+  degauss          = 0.01,
+  assume_isolated  = '2D'
+/
+
+&ELECTRONS
+  conv_thr         = 1.0d-8,
+  mixing_mode      = 'plain',
+  mixing_beta      = 0.40,
+  electron_maxstep = 200
+/
+
+ATOMIC_SPECIES
+P   30.973761998  P.pbe-n-kjpaw_psl.0.1.UPF
+Li   6.940000000  Li.pbe-s-kjpaw_psl.0.2.1.UPF
+
+BEGIN_POSITIONS
+
+FIRST_IMAGE
+ATOMIC_POSITIONS crystal
+@INITIAL_RELAXED_P1@
+@INITIAL_RELAXED_P2@
+@INITIAL_RELAXED_P3@
+@INITIAL_RELAXED_P4@
+@INITIAL_RELAXED_P5@
+@INITIAL_RELAXED_P6@
+@INITIAL_RELAXED_P7@
+@INITIAL_RELAXED_P8@
+@INITIAL_RELAXED_P9@
+@INITIAL_RELAXED_P10@
+@INITIAL_RELAXED_P11@
+@INITIAL_RELAXED_P12@
+@INITIAL_RELAXED_P13@
+@INITIAL_RELAXED_P14@
+@INITIAL_RELAXED_P15@
+@INITIAL_RELAXED_P16@
+@INITIAL_RELAXED_LI@
+
+LAST_IMAGE
+ATOMIC_POSITIONS crystal
+@FINAL_RELAXED_P1@
+@FINAL_RELAXED_P2@
+@FINAL_RELAXED_P3@
+@FINAL_RELAXED_P4@
+@FINAL_RELAXED_P5@
+@FINAL_RELAXED_P6@
+@FINAL_RELAXED_P7@
+@FINAL_RELAXED_P8@
+@FINAL_RELAXED_P9@
+@FINAL_RELAXED_P10@
+@FINAL_RELAXED_P11@
+@FINAL_RELAXED_P12@
+@FINAL_RELAXED_P13@
+@FINAL_RELAXED_P14@
+@FINAL_RELAXED_P15@
+@FINAL_RELAXED_P16@
+@FINAL_RELAXED_LI@
+
+END_POSITIONS
+
+K_POINTS automatic
+4 4 1 0 0 0
+
+CELL_PARAMETERS angstrom
+6.600319142   0.000000000   0.000000000
+0.000000000   9.240251674   0.000000000
+0.000000000   0.000000000  23.193099976
+
+END_ENGINE_INPUT
+END
