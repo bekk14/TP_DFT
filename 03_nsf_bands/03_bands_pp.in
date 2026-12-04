@@ -1,0 +1,5 @@
+&BANDS
+ prefix='phosphorene', outdir='../03_scf/tmp/',
+ filband='phosphorene.bands',
+ lsym=.true.
+/

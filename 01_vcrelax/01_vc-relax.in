@@ -1,0 +1,45 @@
+&CONTROL
+ calculation='vc-relax',
+ prefix='P_vc',
+ pseudo_dir='./',
+ outdir='./tmp/',
+ tstress=.true.,
+ tprnfor=.true.,
+ nstep=150,
+ etot_conv_thr=1.0d-5,
+ forc_conv_thr=1.0d-4
+/
+&SYSTEM
+ ibrav=0,
+ nat=4,
+ ntyp=1,
+ ecutwfc=40,
+ ecutrho=320,
+ occupations='fixed'
+/
+&ELECTRONS
+ conv_thr=1.0d-9,
+ mixing_beta=0.5
+/
+&IONS
+ ion_dynamics='bfgs'
+/
+&CELL
+ cell_dynamics='bfgs',
+ press=0.0,
+ press_conv_thr=0.5,
+ cell_dofree='2Dxy'
+/
+ATOMIC_SPECIES
+P  30.973761998  P.pbe-n-kjpaw_psl.0.1.UPF
+CELL_PARAMETERS angstrom
+3.3132998943  0.0000000000  0.0000000000
+0.0000000000  4.3740000725  0.0000000000
+0.0000000000  0.0000000000 23.1930999756
+ATOMIC_POSITIONS crystal
+P 0.7500000000  0.0809632470  0.5460624065
+P 0.7500000000  0.9190367460  0.4539375795
+P 0.2500000000  0.5809749360  0.4539375205
+P 0.2500000000  0.4190251230  0.5460624735
+K_POINTS automatic
+8 8 1 0 0 0

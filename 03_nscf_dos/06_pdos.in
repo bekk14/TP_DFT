@@ -1,0 +1,12 @@
+&PROJWFC
+ prefix='phosphorene',  outdir='../tmp/',
+ 
+ filpdos='phosphorene',
+ 
+ filproj='results/phosphorene.proj',
+ 
+ pawproj=.true., lsym=.true.,
+ 
+ ngauss=0, degauss=0.005,
+ Emin=-15.0, Emax=8.0, DeltaE=0.02
+/

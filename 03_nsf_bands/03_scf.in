@@ -1,0 +1,42 @@
+! Replace the cell and positions below with the FINAL geometry from 02_relax.out
+&CONTROL
+ calculation='bands',
+ prefix='phosphorene',
+ pseudo_dir='../pseudo',
+ outdir='../03_scf/tmp/',
+ tstress=.true.,
+ tprnfor=.true.,
+ disk_io='low'
+/
+&SYSTEM
+ ibrav=0,
+ nat=4,
+ ntyp=1,
+ ecutwfc=40,
+ ecutrho=320,
+ occupations='fixed'
+ nbnd=24
+/
+&ELECTRONS
+ conv_thr=1.0d-10,
+ mixing_beta=0.5
+/
+ATOMIC_SPECIES
+P  30.973761998  P.pbe-n-kjpaw_psl.0.1.UPF
+CELL_PARAMETERS angstrom
+3.300159571   0.000000000   0.000000000
+0.000000000   4.620125837   0.000000000
+0.000000000   0.000000000  23.193099976
+
+ATOMIC_POSITIONS crystal
+P  0.7500000000  0.0892230404  0.5453010271
+P  0.7500000000  0.9107769526  0.4546989589
+P  0.2500000000  0.5892288163  0.4546989297
+P  0.2500000000  0.4107712427  0.5453010643
+K_POINTS crystal_b
+5
+0.0 0.0 0.0 20
+0.5 0.0 0.0 20
+0.5 0.5 0.0 20
+0.0 0.5 0.0 20
+0.0 0.0 0.0 20

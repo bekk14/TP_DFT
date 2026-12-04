@@ -1,0 +1,8 @@
+&DOS
+ prefix='phosphorene',  outdir='../tmp/',
+ 
+ fildos='phosphorene.dos',
+ 
+ bz_sum='smearing', ngauss=0, degauss=0.005,
+ Emin=-15.0, Emax=8.0, DeltaE=0.02
+/
